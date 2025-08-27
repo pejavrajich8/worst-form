@@ -1,0 +1,220 @@
+/* Zoolander: CSS-only chaos */
+@keyframes seizureBg {
+  0% { background: #ff00ff; }
+  25% { background: #00ffff; }
+  50% { background: #ffff00; }
+  75% { background: #ff8800; }
+  100% { background: #ff0000; }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+}
+
+@keyframes flee {
+  0% { left: 50vw; top: 50vh; }
+  20% { left: 15vw; top: 20vh; }
+  40% { left: 85vw; top: 25vh; }
+  60% { left: 20vw; top: 80vh; }
+  80% { left: 75vw; top: 70vh; }
+  100% { left: 50vw; top: 50vh; }
+}
+
+@keyframes inputEscape {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(40px, -20px) rotate(3deg); }
+  100% { transform: translate(-80px, 30px) rotate(-6deg); }
+}
+
+body {
+  animation: seizureBg 1.2s infinite steps(1);
+  overflow: hidden;
+}
+
+.event-form {
+  max-width: 900px;
+  margin: 20px auto;
+  font-family: sans-serif;
+  position: absolute;
+  left: 50vw;
+  top: 50vh;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.6);
+  box-shadow: 0 0 0 6px hotpink, 0 0 0 12px yellow, 0 0 0 18px cyan;
+  transition: left .2s ease, top .2s ease, transform .2s ease;
+  animation: flee 3.5s linear infinite; /* faster */
+  animation-play-state: paused;
+}
+
+/* Run only while the mouse is over the page (CSS-only approximation) */
+body:hover .event-form { animation-play-state: running; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+}
+
+.upload-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  width: 120px;
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  background: repeating-linear-gradient(45deg, #ff00ff 0 10px, #00ffff 10px 20px);
+  color: #000;
+  cursor: pointer;
+}
+.upload-box:hover {
+  border-color: red;
+  filter: hue-rotate(180deg) saturate(4);
+}
+
+/* Form Fields */
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #000;
+  text-shadow: 1px 1px 0 #ff0, -1px -1px 0 #0ff;
+  animation: wobble .2s infinite;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"] {
+  padding: 10px;
+  border: 3px ridge magenta;
+  border-radius: 0;
+  background: linear-gradient(90deg, #fff, #ffe, #fff);
+  font-size: 14px;
+  outline: none;
+  box-shadow: inset 0 0 10px rgba(0,0,0,.2);
+  transition: transform .15s ease;
+}
+
+input[type="text"]:hover,
+input[type="date"]:hover,
+input[type="time"]:hover {
+  animation: inputEscape .3s forwards;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #d1d5db;
+  border-radius: 20px;
+  transition: .4s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: .4s;
+}
+
+/* mild trolling on the switch */
+.switch:hover .slider {
+  filter: invert(1) hue-rotate(90deg);
+}
+
+/* Floating images that cover the form */
+.floating-image {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  max-width: 200px;
+  max-height: 200px;
+  opacity: 0.8;
+}
+
+.elephant-float {
+  animation: elephantFloat 15s linear infinite;
+}
+
+.bird-float {
+  animation: birdFloat 12s linear infinite;
+}
+
+.crocodile-float {
+  animation: crocodileFloat 18s linear infinite;
+}
+
+@keyframes elephantFloat {
+  0% { left: -200px; top: 20%; transform: rotate(0deg) scale(1); }
+  25% { left: 25%; top: 10%; transform: rotate(90deg) scale(1.2); }
+  50% { left: 60%; top: 70%; transform: rotate(180deg) scale(0.8); }
+  75% { left: 80%; top: 30%; transform: rotate(270deg) scale(1.1); }
+  100% { left: -200px; top: 20%; transform: rotate(360deg) scale(1); }
+}
+
+@keyframes birdFloat {
+  0% { right: -200px; top: 60%; transform: rotate(0deg) scale(0.9); }
+  33% { right: 40%; top: 20%; transform: rotate(120deg) scale(1.3); }
+  66% { right: 20%; top: 80%; transform: rotate(240deg) scale(0.7); }
+  100% { right: -200px; top: 60%; transform: rotate(360deg) scale(0.9); }
+}
+
+@keyframes crocodileFloat {
+  0% { left: 50%; top: -200px; transform: rotate(0deg) scale(1.1); }
+  20% { left: 10%; top: 50%; transform: rotate(72deg) scale(0.8); }
+  40% { left: 70%; top: 80%; transform: rotate(144deg) scale(1.2); }
+  60% { left: 90%; top: 40%; transform: rotate(216deg) scale(0.9); }
+  80% { left: 30%; top: 10%; transform: rotate(288deg) scale(1.0); }
+  100% { left: 50%; top: -200px; transform: rotate(360deg) scale(1.1); }
+}
+
+
+
+
+
+
+ */
+
